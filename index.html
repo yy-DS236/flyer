@@ -1,1 +1,174 @@
-<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>宣传册</title><style>body{margin:0;padding:10px}img{display:block;max-width:100%;height:auto;margin-bottom:10px}</style></head><body><img src="AAA_course_1v1.png" alt=""><img src="AAA_course_care.png" alt=""><img src="AAA_course_coding.png" alt=""><img src="AAA_course_consulting.png" alt=""><img src="AAA_course_english.png" alt=""><img src="AAA_course_planning.png" alt=""><img src="AAA_course_thinking.png" alt=""><img src="AAA_fan_back.png" alt=""><img src="AAA_fan_front.png" alt=""><img src="AAA_paper_back.png" alt=""><img src="AAA_paper_front.png" alt=""></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教育宣传资料</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px 10px 40px;
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0 20px;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .header h1 {
+            font-size: 2.2em;
+            color: #2c3e50;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .header p {
+            color: #7f8c8d;
+            margin-top: 8px;
+            font-size: 1.1em;
+        }
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .card {
+            width: 100%;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        .card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        .card .label {
+            padding: 12px 18px;
+            background: #f8f9fa;
+            color: #2c3e50;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .label::before {
+            content: "📘";
+            font-size: 1.2em;
+        }
+        /* 图片放大遮罩 */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .lightbox img {
+            max-width: 95%;
+            max-height: 90%;
+            border-radius: 8px;
+        }
+        .lightbox.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📚 教育宣传图册</h1>
+        <p>点击图片可放大查看 · 共 11 张</p>
+    </div>
+    <div class="gallery">
+
+        <div class="card" onclick="openLightbox('AAA_course_1v1.png')">
+            <img src="AAA_course_1v1.png" alt="宣传图 1">
+            <div class="label">第 1 页</div>
+        </div>
+
+        <div class="card" onclick="openLightbox('AAA_course_care.png')">
+            <img src="AAA_course_care.png" alt="宣传图 2">
+            <div class="label">第 2 页</div>
+        </div>
+
+        <div class="card" onclick="openLightbox('AAA_course_coding.png')">
+            <img src="AAA_course_coding.png" alt="宣传图 3">
+            <div class="label">第 3 页</div>
+        </div>
+
+        <div class="card" onclick="openLightbox('AAA_course_consulting.png')">
+            <img src="AAA_course_consulting.png" alt="宣传图 4">
+            <div class="label">第 4 页</div>
+        </div>
+
+        <div class="card" onclick="openLightbox('AAA_course_english.png')">
+            <img src="AAA_course_english.png" alt="宣传图 5">
+            <div class="label">第 5 页</div>
+        </div>
+
+        <div class="card" onclick="openLightbox('AAA_course_planning.png')">
+            <img src="AAA_course_planning.png" alt="宣传图 6">
+            <div class="label">第 6 页</div>
+        </div>
+
+        <div class="card" onclick="openLightbox('AAA_course_thinking.png')">
+            <img src="AAA_course_thinking.png" alt="宣传图 7">
+            <div class="label">第 7 页</div>
+        </div>
+
+        <div class="card" onclick="openLightbox('AAA_fan_back.png')">
+            <img src="AAA_fan_back.png" alt="宣传图 8">
+            <div class="label">第 8 页</div>
+        </div>
+
+        <div class="card" onclick="openLightbox('AAA_fan_front.png')">
+            <img src="AAA_fan_front.png" alt="宣传图 9">
+            <div class="label">第 9 页</div>
+        </div>
+
+        <div class="card" onclick="openLightbox('AAA_paper_back.png')">
+            <img src="AAA_paper_back.png" alt="宣传图 10">
+            <div class="label">第 10 页</div>
+        </div>
+
+        <div class="card" onclick="openLightbox('AAA_paper_front.png')">
+            <img src="AAA_paper_front.png" alt="宣传图 11">
+            <div class="label">第 11 页</div>
+        </div>
+
+    </div>
+
+    <!-- 放大遮罩层 -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <script>
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('show');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
